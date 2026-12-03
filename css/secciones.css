@@ -171,19 +171,6 @@
 @media (max-width: 420px) { .sello-ast { display: none; } }
 
 /* ================= 2-dic · identidad del Centro de Atención: azul #254C9B, amarillo #F6BA0E y los vectores de la pieza ================= */
-/* portada: fondo azul de marca con la ilustración oficial (catedral, montañas y las personas que la sostienen) */
-.hero-marca { background: var(--noche); min-height: 0; display: block; }
-.hero-marca::after { background: radial-gradient(760px 520px at 76% 42%, rgba(61, 104, 192, .55), transparent 70%); }
-.hero-g { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 24px 40px; padding-top: clamp(48px, 5vw, 72px); padding-bottom: 190px; }
-.t-hero { font-size: clamp(36px, 4.3vw, 64px) !important; line-height: 1.06; text-transform: uppercase; letter-spacing: -.01em; }
-.t-hero .amarillo { display: block; font-size: 1.12em; }
-.hm-raya { position: relative; display: block; height: 2px; width: calc(100% + 40px); background: rgba(255, 255, 255, .9); margin: 26px 0 28px; transform-origin: left; }
-.hm-raya::after { content: ""; position: absolute; right: 0; top: 0; width: 120px; height: 2px; background: inherit; transform-origin: right; transform: rotate(-48deg) translateX(118px); }
-.js .hm-raya { transform: scaleX(0); transition: transform 1.2s var(--ease) .5s; }
-.js .visible ~ .hm-raya, .js .hero-texto .hm-raya.ve { transform: none; }
-.hero-ilus img { width: 100%; height: auto; max-height: 620px; object-fit: contain; animation: flota 9s ease-in-out infinite; }
-@keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-.hero-texto .lead { color: rgba(255, 255, 255, .9); }
 
 /* las montañas doradas de la pieza como fondo (máscara: se pintan del color que se quiera) */
 .montes { position: absolute; pointer-events: none; z-index: -1; -webkit-mask: url(../img/vectores/montanas.svg) no-repeat center / contain; mask: url(../img/vectores/montanas.svg) no-repeat center / contain; }
@@ -197,29 +184,21 @@
 /* textos sobre amarillo: un azul más profundo para que contraste */
 .cif-t-amarillo > b, .asig-total > b, .kpi-amarillo b, .btn-amarillo, .ent-frase { color: var(--tinta); }
 
+/* ================= 2-dic (noche) · portada: foto a color, velo azul solo a la izquierda y el vector como sello =================
+   La ilustración oficial (catedral, montañas y personas) va en una tarjeta con su propio fondo azul, para que no se
+   mezcle con la catedral real de la foto. */
+.hero-img::after { background:
+  linear-gradient(90deg, rgba(37, 76, 155, .97) 0%, rgba(37, 76, 155, .92) 44%, rgba(37, 76, 155, .62) 66%, rgba(37, 76, 155, 0) 90%),
+  linear-gradient(0deg, rgba(23, 52, 115, .5) 0%, rgba(23, 52, 115, 0) 36%); }
+.hero-sello { position: absolute; right: 40px; bottom: 178px; width: clamp(220px, 20vw, 290px); margin: 0; padding: 18px 16px 12px; border-radius: 28px; background: var(--noche); border: 5px solid #fff; box-shadow: 0 26px 54px -18px rgba(19, 44, 98, .7); animation: flota 9s ease-in-out infinite; }
+.hero-sello img { width: 100%; height: auto; }
+@keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @media (max-width: 1024px) {
-  .hero-g { grid-template-columns: minmax(0, 1fr); padding-bottom: 150px; }
-  .hero-ilus { max-width: 520px; margin: 0 auto; }
-  .hm-raya { width: 100%; }
-  .hm-raya::after { display: none; }
+  .hero-sello { position: static; width: 220px; margin-top: 30px; animation: none; }
 }
 @media (max-width: 760px) {
-  .hero-g { padding-top: 36px; padding-bottom: 120px; }
-  .t-hero { font-size: clamp(30px, 8.6vw, 44px) !important; }
+  .hero-img::after { background: linear-gradient(180deg, rgba(37, 76, 155, .95) 0%, rgba(37, 76, 155, .88) 60%, rgba(37, 76, 155, .62) 100%); }
+  .hero-sello { width: 190px; margin-top: 24px; }
 }
-.quieto .hm-raya { transform: none !important; }
-.quieto .hero-ilus img { animation: none; }
-
-/* ================= 2-dic (noche) · portada: la foto de la ciudad de fondo y el vector como complemento ================= */
-.hero-marca > .hero-fondo { position: absolute; inset: -6% 0 0; width: 100%; height: 112%; object-fit: cover; object-position: 30% 45%; z-index: 0; filter: saturate(.75); }
-.hero-marca::after { z-index: 1; background:
-  linear-gradient(90deg, rgba(37, 76, 155, .97) 0%, rgba(37, 76, 155, .9) 34%, rgba(37, 76, 155, .74) 58%, rgba(37, 76, 155, .64) 100%),
-  linear-gradient(0deg, rgba(23, 52, 115, .75) 0%, rgba(23, 52, 115, 0) 38%); }
-.hero-g { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; }
-.hero-ilus { align-self: end; justify-self: end; width: min(100%, 470px); margin-bottom: -40px; }
-.hero-ilus img { max-height: 440px; filter: drop-shadow(0 10px 30px rgba(23, 52, 115, .55)); }
-@media (max-width: 1024px) {
-  .hero-g { grid-template-columns: minmax(0, 1fr); }
-  .hero-marca::after { background: linear-gradient(180deg, rgba(37, 76, 155, .94) 0%, rgba(37, 76, 155, .86) 55%, rgba(37, 76, 155, .6) 100%); }
-  .hero-ilus { justify-self: center; width: min(100%, 360px); margin-bottom: 0; }
-}
+.quieto .hero-sello { animation: none; }
+.hero-img .d-puntos { display: none; }
