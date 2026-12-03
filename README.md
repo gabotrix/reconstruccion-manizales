@@ -5,7 +5,12 @@ Manizales.
 
 ## La página informativa (raíz)
 
-- `index.html`, `css/`, `js/` e `img/`.
+- `index.html`: el diseño 2.0 (principal desde el 2-dic-2026), con la identidad del Centro de Atención del Plan:
+  azul #254C9B, amarillo #F6BA0E y los vectores de la pieza oficial (catedral, montañas y personas) en
+  `img/vectores/`. La pieza original está en el zip `INFI_RECUPERACION` (`.ai` y `.pdf`).
+- Estilos: `css/v2.css` (base), `css/mapa.css` (mapa de comunas) y `css/secciones.css` (proceso, equipo, licencias,
+  portada y paleta). Código: `js/pre.js`, `js/ui.js` (animaciones) y `js/app.js` (datos, mapa y tabla).
+- `/home-2/` redirige a la raíz: ahí estuvo la propuesta 2.0 mientras se comparaba.
 - Tres archivos de cifras sumadas en `datos/`:
   - `cifras.json`: el corte diario de la plataforma (visitas, resultados por comuna, demoliciones, predios afectados).
   - `comunas.json`: los contornos de las comunas para el mapa.
@@ -17,6 +22,11 @@ Las cifras no contienen nombres, direcciones, números prediales ni ningún dato
 vivienda (Ley 1581 de 2012).
 
 ### Cifras en vivo (activas desde el 19-nov-2026)
+
+**Ojo con `/datos/` en planrecuperacionmanizales.gov.co.** Ese dominio apunta al servidor propio y su Caddy sirve
+`/datos/` desde una copia del servidor (no desde este repo). Allá no existe `arp.json` (404) y el `cifras.json` quedó
+del 25-nov. Por eso la dirección de la función en vivo está fija en `js/app.js` (`EN_VIVO_URL`) y la página la pide
+apenas abre, sin esperar a los archivos: los de `/datos/` solo sirven de respaldo si la función falla.
 
 La función `cifras-publicas` corre en el servidor de la plataforma. Su código y el cambio de base que la acompaña están
 en `servidor/cifras-publicas/` (`index.ts` se publica con `funcion-publicar` y `cambio.sql` se aplica con `sql-cambio`).
