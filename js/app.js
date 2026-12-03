@@ -71,6 +71,7 @@
     dato('frecuencia', EN_VIVO ? 'en línea' : 'se actualizan cada día');
     const I = C.inmuebles, D = C.demoliciones;
     dato('total', fmt(I.total));
+    { const pc = I.por_categoria || {}; dato('req_arp', fmt((pc.menor || 0) + (pc.restringido || 0) + (pc.mayor || 0))); }
     dato('expedientes', fmt(D.expedientes)); dato('demolidas', fmt(D.demolidas)); dato('por_municipio', fmt(D.por_municipio)); dato('por_particular', fmt(D.por_particular));
     const niv = (C.afectados && C.afectados.niveles) || [];
     if (niv.length) {
