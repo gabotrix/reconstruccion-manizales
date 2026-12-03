@@ -53,7 +53,7 @@
 .bento-foto { min-height: 260px; color: #fff; }
 .bento-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; transition: transform 1.4s var(--ease); }
 .bento-foto:hover > img { transform: scale(1.06); }
-.bento-foto::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10, 26, 53, .92) 0%, rgba(10, 26, 53, .55) 38%, rgba(10, 26, 53, 0) 70%); }
+.bento-foto::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(19, 44, 98, .92) 0%, rgba(19, 44, 98, .55) 38%, rgba(19, 44, 98, 0) 70%); }
 .bento-foto .b-txt { display: flex; flex-direction: column; }
 .bento-foto .b-ic { background: var(--amarillo); color: var(--noche); margin-bottom: 18px; }
 .bento-foto h3 { color: #fff; }
@@ -70,10 +70,10 @@
 .bento-noche .b-ic { background: var(--amarillo); color: var(--noche); }
 .b-cruces { position: absolute; inset: auto 22px 22px auto; width: 110px; height: 44px; background-image: var(--cruces); background-size: 22px 22px; opacity: .25; transform: none; }
 .bento-amarillo { background: var(--amarillo); }
-.bento-amarillo::before { content: ""; position: absolute; right: -50px; top: 20px; width: 160px; height: 80px; border: 4px solid rgba(15, 36, 71, .16); border-radius: 24px; transform: skewX(-30deg); z-index: -1; transition: transform .6s var(--ease); }
+.bento-amarillo::before { content: ""; position: absolute; right: -50px; top: 20px; width: 160px; height: 80px; border: 4px solid rgba(23, 52, 115, .16); border-radius: 24px; transform: skewX(-30deg); z-index: -1; transition: transform .6s var(--ease); }
 .bento-amarillo:hover::before { transform: skewX(-30deg) translateX(-16px); }
 .bento-amarillo .b-ic { background: var(--noche); color: var(--amarillo); }
-.bento-amarillo p { color: rgba(15, 36, 71, .85); }
+.bento-amarillo p { color: rgba(23, 52, 115, .85); }
 
 @media (max-width: 1024px) {
   .proc-g { grid-template-columns: minmax(0, 1fr); }
@@ -116,7 +116,7 @@
 .lic-casos button[aria-selected="true"] .lic-caso-t { color: #fff; }
 .lic-casos button[aria-selected="true"] .lic-fl { color: var(--amarillo); transform: translateX(4px); }
 .lic-paneles { position: relative; overflow: hidden; isolation: isolate; background: var(--fondo); border-radius: var(--radio); padding: clamp(24px, 3vw, 44px); min-height: 440px; }
-.lic-deco { z-index: -1; right: -50px; bottom: 34px; width: 210px; height: 100px; border: 4px solid rgba(252, 196, 25, .55); border-radius: 28px; transform: skewX(-30deg); }
+.lic-deco { z-index: -1; right: -50px; bottom: 34px; width: 210px; height: 100px; border: 4px solid rgba(246, 186, 14, .55); border-radius: 28px; transform: skewX(-30deg); }
 .lic-panel:not([hidden]) { animation: aparece .55s var(--ease); }
 .lic-etq { margin: 0 0 22px; font-size: 14px; color: var(--texto-2); }
 .lic-etq2 { display: block; font: 700 12px var(--f-titulo); letter-spacing: .12em; text-transform: uppercase; color: var(--azul); margin-bottom: 8px; }
@@ -169,3 +169,43 @@
   .atencion-card p { font-size: 16px; }
 }
 @media (max-width: 420px) { .sello-ast { display: none; } }
+
+/* ================= 2-dic · identidad del Centro de Atención: azul #254C9B, amarillo #F6BA0E y los vectores de la pieza ================= */
+/* portada: fondo azul de marca con la ilustración oficial (catedral, montañas y las personas que la sostienen) */
+.hero-marca { background: var(--noche); min-height: 0; display: block; }
+.hero-marca::after { background: radial-gradient(760px 520px at 76% 42%, rgba(61, 104, 192, .55), transparent 70%); }
+.hero-g { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 24px 40px; padding-top: clamp(48px, 5vw, 72px); padding-bottom: 190px; }
+.t-hero { font-size: clamp(36px, 4.3vw, 64px) !important; line-height: 1.06; text-transform: uppercase; letter-spacing: -.01em; }
+.t-hero .amarillo { display: block; font-size: 1.12em; }
+.hm-raya { position: relative; display: block; height: 2px; width: calc(100% + 40px); background: rgba(255, 255, 255, .9); margin: 26px 0 28px; transform-origin: left; }
+.hm-raya::after { content: ""; position: absolute; right: 0; top: 0; width: 120px; height: 2px; background: inherit; transform-origin: right; transform: rotate(-48deg) translateX(118px); }
+.js .hm-raya { transform: scaleX(0); transition: transform 1.2s var(--ease) .5s; }
+.js .visible ~ .hm-raya, .js .hero-texto .hm-raya.ve { transform: none; }
+.hero-ilus img { width: 100%; height: auto; max-height: 620px; object-fit: contain; animation: flota 9s ease-in-out infinite; }
+@keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.hero-texto .lead { color: rgba(255, 255, 255, .9); }
+
+/* las montañas doradas de la pieza como fondo (máscara: se pintan del color que se quiera) */
+.montes { position: absolute; pointer-events: none; z-index: -1; -webkit-mask: url(../img/vectores/montanas.svg) no-repeat center / contain; mask: url(../img/vectores/montanas.svg) no-repeat center / contain; }
+.panel-noche .montes { right: -60px; bottom: -30px; width: min(820px, 70%); aspect-ratio: 420 / 305; background: var(--amarillo); opacity: .22; }
+.mapa-noche .montes { left: -40px; bottom: -40px; width: min(700px, 60%); aspect-ratio: 420 / 305; background: #fff; opacity: .07; }
+.pie { position: relative; overflow: hidden; isolation: isolate; }
+.pie .montes { left: 50%; bottom: -70px; width: 920px; max-width: 120%; aspect-ratio: 420 / 305; transform: translateX(-50%); background: var(--noche); opacity: .11; }
+#mision { position: relative; overflow: hidden; isolation: isolate; }
+#mision .montes { right: -120px; top: 40px; width: 640px; aspect-ratio: 420 / 305; background: var(--noche); opacity: .08; }
+
+/* textos sobre amarillo: un azul más profundo para que contraste */
+.cif-t-amarillo > b, .asig-total > b, .kpi-amarillo b, .btn-amarillo, .ent-frase { color: var(--tinta); }
+
+@media (max-width: 1024px) {
+  .hero-g { grid-template-columns: minmax(0, 1fr); padding-bottom: 150px; }
+  .hero-ilus { max-width: 520px; margin: 0 auto; }
+  .hm-raya { width: 100%; }
+  .hm-raya::after { display: none; }
+}
+@media (max-width: 760px) {
+  .hero-g { padding-top: 36px; padding-bottom: 120px; }
+  .t-hero { font-size: clamp(30px, 8.6vw, 44px) !important; }
+}
+.quieto .hm-raya { transform: none !important; }
+.quieto .hero-ilus img { animation: none; }
