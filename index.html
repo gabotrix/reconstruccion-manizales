@@ -132,17 +132,19 @@
   </section>
 
   <!-- ============ CRONOGRAMA (El plan) ============ -->
-  <section class="sec sec-gris" id="cronograma" aria-labelledby="h-crono">
-    <div class="cont">
-      <div class="cabeza-dos">
-        <div>
-          <p class="pildora" data-r>Cronograma del plan</p>
-          <h2 id="h-crono" class="t-l" data-split>Tres fases de ejecución en un horizonte de <span class="marcador">doce meses</span></h2>
+  <section class="sec-panel" id="cronograma" aria-labelledby="h-crono">
+    <div class="panel-noche crono-noche">
+      <span class="deco p-puntos" aria-hidden="true"></span>
+      <div class="cont">
+        <div class="cabeza-dos">
+          <div>
+            <p class="pildora pildora-osc" data-r>Cronograma del plan</p>
+            <h2 id="h-crono" class="t-l claro" data-split>Tres fases de ejecución en <span class="amarillo">doce meses</span></h2>
+          </div>
         </div>
-      </div>
-      <div class="card crono" data-r>
-        <div class="crono-meses" aria-hidden="true"><span>Mes</span><i>01</i><i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i>08</i><i>09</i><i>10</i><i>11</i><i>12</i></div>
-        <ol class="crono-fases">
+        <div class="crono" data-r>
+          <div class="crono-meses" aria-hidden="true"><span>Mes</span><div class="crono-regla"><i>01</i><i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i>08</i><i>09</i><i>10</i><i>11</i><i>12</i></div></div>
+          <ol class="crono-fases">
           <li class="crono-f f1">
             <div class="crono-t"><span class="crono-n">Fase 1</span><h3>Respuesta y rehabilitación</h3><p>Búsqueda y rescate, ayudas, subsidio de arriendo, servicios públicos e inspección de edificaciones.</p></div>
             <div class="crono-b"><span class="crono-barra"><b>Mes 1 al 3</b></span></div>
@@ -155,14 +157,19 @@
             <div class="crono-t"><span class="crono-n">Fase 3</span><h3>Reconstrucción resiliente</h3><p>Reconstrucción o adquisición de vivienda e infraestructura sectorial.</p></div>
             <div class="crono-b"><span class="crono-barra"><b>Mes 1 al 12</b></span></div>
           </li>
-        </ol>
-        <p class="crono-nota"><b>Líneas transversales («Recuperación del Alma»):</b> acompañamiento psicosocial, comunicación, gestión del conocimiento e identidad cultural.</p>
+          </ol>
+          <div class="crono-trans">
+            <div class="crono-t"><span class="crono-n">Líneas transversales</span><h3>Recuperación del Alma</h3></div>
+            <div class="crono-b"><span class="crono-barra-t">Acompañamiento psicosocial, comunicación, gestión del conocimiento e identidad cultural</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============ LÍNEAS DE ACCIÓN (contenido de la presentación del 3-dic-2026) ============ -->
   <section class="sec" id="lineas" aria-labelledby="h-lineas">
+    <span class="deco ln-puntos" aria-hidden="true"></span>
     <div class="cont">
       <div class="cabeza-dos">
         <div>
@@ -171,114 +178,162 @@
         </div>
         <p class="cabeza-txt" data-r>Elija una línea para ver qué cubre, cómo lo cubre y sus cifras o resultados.</p>
       </div>
-      <div class="lineas" data-r>
-        <div class="lineas-g" role="tablist" aria-label="Líneas de acción">
+      <div class="lineas">
+        <div class="lineas-g" role="tablist" aria-label="Líneas de acción" data-r>
           <button role="tab" id="ln-1" aria-controls="lp1" aria-selected="true" class="linea-c">
-            <span class="linea-num">01</span>
+            <span class="linea-top"><span class="linea-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="linea-num" aria-hidden="true">01</span></span>
             <span class="linea-nom">Atención de emergencias y subsidios de arrendamiento</span>
             <span class="linea-clave"><b>10.092</b><span>subsidios de arrendamiento entregados</span></span>
           </button>
           <button role="tab" id="ln-2" aria-controls="lp2" aria-selected="false" tabindex="-1" class="linea-c">
-            <span class="linea-num">02</span>
+            <span class="linea-top"><span class="linea-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l4 4M4 20l9-9M12 4l8 8-3 3-8-8z"/></svg></span><span class="linea-num" aria-hidden="true">02</span></span>
             <span class="linea-nom">Demoliciones, desmontes, transporte y disposición de RCD</span>
             <span class="linea-clave"><b><span data-dato="demolidas">66</span></b><span>inmuebles demolidos</span></span>
           </button>
           <button role="tab" id="ln-3" aria-controls="lp3" aria-selected="false" tabindex="-1" class="linea-c">
-            <span class="linea-num">03</span>
+            <span class="linea-top"><span class="linea-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span class="linea-num" aria-hidden="true">03</span></span>
             <span class="linea-nom">Reparaciones de inmuebles</span>
             <span class="linea-clave"><b><span data-dato="total">7.823</span></b><span>inmuebles visitados</span></span>
           </button>
           <button role="tab" id="ln-4" aria-controls="lp4" aria-selected="false" tabindex="-1" class="linea-c">
-            <span class="linea-num">04</span>
+            <span class="linea-top"><span class="linea-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16M15 9h3a1 1 0 0 1 1 1v11M9 8h3M9 12h3M9 16h3"/></svg></span><span class="linea-num" aria-hidden="true">04</span></span>
             <span class="linea-nom">Reconstrucción o adquisición de inmuebles</span>
             <span class="linea-clave"><b>$40 M</b><span>valor máximo del aporte por inmueble</span></span>
           </button>
           <button role="tab" id="ln-5" aria-controls="lp5" aria-selected="false" tabindex="-1" class="linea-c">
-            <span class="linea-num">05</span>
+            <span class="linea-top"><span class="linea-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></span><span class="linea-num" aria-hidden="true">05</span></span>
             <span class="linea-nom">Recuperación patrimonial del sector comercial</span>
             <span class="linea-clave"><b><span data-dato="asig_com_n">88</span></b><span>asignaciones a comercio</span></span>
           </button>
           <button role="tab" id="ln-6" aria-controls="lp6" aria-selected="false" tabindex="-1" class="linea-c">
-            <span class="linea-num">06</span>
+            <span class="linea-top"><span class="linea-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 6 6 20M12 6l6 14M8.4 14.5h7.2"/><circle cx="12" cy="6" r="1.6"/></svg></span><span class="linea-num" aria-hidden="true">06</span></span>
             <span class="linea-nom">Estudios y diseños</span>
             <span class="linea-clave"><b>$10.000 M</b><span>recursos de la línea</span></span>
           </button>
           <button role="tab" id="ln-7" aria-controls="lp7" aria-selected="false" tabindex="-1" class="linea-c">
-            <span class="linea-num">07</span>
+            <span class="linea-top"><span class="linea-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></span><span class="linea-num" aria-hidden="true">07</span></span>
             <span class="linea-nom">Recuperación de equipamientos públicos</span>
             <span class="linea-clave"><b>7</b><span>equipamientos públicos en recuperación</span></span>
           </button>
           <button role="tab" id="ln-8" aria-controls="lp8" aria-selected="false" tabindex="-1" class="linea-c">
-            <span class="linea-num">08</span>
+            <span class="linea-top"><span class="linea-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span><span class="linea-num" aria-hidden="true">08</span></span>
             <span class="linea-nom">Recuperación del Alma</span>
             <span class="linea-clave"><b>73.948</b><span>asistentes a las activaciones comerciales</span></span>
           </button>
         </div>
-        <div class="lineas-paneles" aria-live="polite">
-        <div class="linea-p" role="tabpanel" id="lp1" aria-labelledby="ln-1">
-          <div class="linea-p-cab"><p class="linea-p-n">Línea 1 de 8</p><h3>Atención de emergencias y subsidios de arrendamiento</h3></div>
-          <div class="linea-cols">
-            <div class="linea-col"><h4><span>1</span>Qué cubre</h4><ul><li>Subsidios de arrendamiento temporal para familias y comerciantes afectados por la emergencia.</li><li>Ayudas humanitarias de emergencia (AHE) y alojamientos temporales.</li><li>Soporte logístico operacional y de respuesta.</li><li>Acciones de soporte en salud, bienestar integral y servicios conexos de emergencia.</li><li>Acciones de reactivación y recuperación económica y comercial.</li></ul></div>
-            <div class="linea-col"><h4><span>2</span>Cómo lo cubre</h4><ul><li>El 10 de agosto se activó el Puesto de Mando Unificado (PMU) y se declararon la urgencia manifiesta y la calamidad pública, con su Plan de Acción Específico.</li><li>El albergue temporal cerró el 29 de agosto y se activó el plan de reconstrucción.</li><li>El subsidio de arrendamiento municipal se entrega por cortes.</li></ul></div>
-            <div class="linea-col linea-cif"><h4><span>3</span>Cifras o resultados</h4><ul class="linea-cifras"><li><b>10.092</b><span>subsidios de arrendamiento municipal entregados (suma de los tres cortes)</span></li><li><b>11.513</b><span>unidades de vivienda afectadas en total (cifra estimada)</span></li><li><b>2.000</b><span>comerciantes con algún nivel de afectación</span></li><li><b>97 %</b><span>de los comerciantes ya estaba reactivado al 10 de septiembre</span></li></ul></div>
+        <div class="lineas-paneles" aria-live="polite" data-r>
+        <article class="linea-p" role="tabpanel" id="lp1" aria-labelledby="ln-1">
+          <header class="lp-cab">
+            <span class="lp-num" aria-hidden="true">01</span>
+            <span class="deco lp-forma" aria-hidden="true"></span>
+            <span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+            <div class="lp-tit"><p class="linea-p-n">Línea 1 de 8</p><h3>Atención de emergencias y subsidios de arrendamiento</h3></div>
+            <div class="lp-clave"><b>10.092</b><span>subsidios de arrendamiento entregados</span></div>
+          </header>
+          <div class="lp-cuerpo">
+            <div class="lp-col lp-que"><h4>Qué cubre</h4><ul class="lp-check"><li>Subsidios de arrendamiento temporal para familias y comerciantes afectados por la emergencia.</li><li>Ayudas humanitarias de emergencia (AHE) y alojamientos temporales.</li><li>Soporte logístico operacional y de respuesta.</li><li>Acciones de soporte en salud, bienestar integral y servicios conexos de emergencia.</li><li>Acciones de reactivación y recuperación económica y comercial.</li></ul></div>
+            <div class="lp-col lp-como"><h4>Cómo lo cubre</h4><ol class="lp-pasos"><li>El 10 de agosto se activó el Puesto de Mando Unificado (PMU) y se declararon la urgencia manifiesta y la calamidad pública, con su Plan de Acción Específico.</li><li>El albergue temporal cerró el 29 de agosto y se activó el plan de reconstrucción.</li><li>El subsidio de arrendamiento municipal se entrega por cortes.</li></ol></div>
+            <div class="lp-col lp-cif"><h4>Cifras o resultados</h4><ul class="lp-tiles"><li><b>10.092</b><span>subsidios de arrendamiento municipal entregados (suma de los tres cortes)</span></li><li><b>11.513</b><span>unidades de vivienda afectadas en total (cifra estimada)</span></li><li><b>2.000</b><span>comerciantes con algún nivel de afectación</span></li><li><b>97 %</b><span>de los comerciantes ya estaba reactivado al 10 de septiembre</span></li></ul></div>
           </div>
-        </div>
-        <div class="linea-p" role="tabpanel" id="lp2" aria-labelledby="ln-2" hidden>
-          <div class="linea-p-cab"><p class="linea-p-n">Línea 2 de 8</p><h3>Demoliciones, desmontes, transporte y disposición de RCD</h3><span class="linea-pres">$20.000 M · 9,1 % del crédito</span></div>
-          <div class="linea-cols">
-            <div class="linea-col"><h4><span>1</span>Qué cubre</h4><ul><li>Demoliciones, desmontes y disposición de residuos de construcción y demolición (RCD).</li><li>Solo se demuele con falla estructural evidente o riesgo de ruina, con sustento técnico.</li><li>La intervención municipal prioriza fachadas y elementos que ponen en riesgo el espacio público.</li><li>Cubre hasta el 100 % del costo elegible. En propiedad horizontal se reparte según porcentajes.</li></ul></div>
-            <div class="linea-col"><h4><span>2</span>Cómo lo cubre</h4><ul><li><b>1.</b> Informe técnico especializado.</li><li><b>2.</b> Certificación de la condición de riesgo, a cargo de la UGR.</li><li><b>3.</b> Declaratoria de amenaza de ruina, cuando aplica.</li><li><b>4.</b> Solicitud de los propietarios.</li><li><b>5.</b> Intervención, solo con expediente completo y orden específica: la hace el municipio (ante riesgo inminente de colapso), los propietarios (cotización revisada frente al costo de referencia) o se reconoce la ya ejecutada.</li></ul></div>
-            <div class="linea-col linea-cif"><h4><span>3</span>Cifras o resultados</h4><ul class="linea-cifras"><li><b><span data-dato="expedientes">375</span></b><span>expedientes de demolición abiertos</span></li><li><b><span data-dato="demolidas">66</span></b><span>inmuebles demolidos</span></li></ul></div>
+        </article>
+        <article class="linea-p" role="tabpanel" id="lp2" aria-labelledby="ln-2" hidden>
+          <header class="lp-cab">
+            <span class="lp-num" aria-hidden="true">02</span>
+            <span class="deco lp-forma" aria-hidden="true"></span>
+            <span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l4 4M4 20l9-9M12 4l8 8-3 3-8-8z"/></svg></span>
+            <div class="lp-tit"><p class="linea-p-n">Línea 2 de 8</p><h3>Demoliciones, desmontes, transporte y disposición de RCD</h3><span class="linea-pres">$20.000 M · 9,1 % del crédito</span></div>
+            <div class="lp-clave"><b><span data-dato="demolidas">66</span></b><span>inmuebles demolidos</span></div>
+          </header>
+          <div class="lp-cuerpo">
+            <div class="lp-col lp-que"><h4>Qué cubre</h4><ul class="lp-check"><li>Demoliciones, desmontes y disposición de residuos de construcción y demolición (RCD).</li><li>Solo se demuele con falla estructural evidente o riesgo de ruina, con sustento técnico.</li><li>La intervención municipal prioriza fachadas y elementos que ponen en riesgo el espacio público.</li><li>Cubre hasta el 100 % del costo elegible. En propiedad horizontal se reparte según porcentajes.</li></ul></div>
+            <div class="lp-col lp-como"><h4>Cómo lo cubre</h4><ol class="lp-pasos num"><li>Informe técnico especializado.</li><li>Certificación de la condición de riesgo, a cargo de la UGR.</li><li>Declaratoria de amenaza de ruina, cuando aplica.</li><li>Solicitud de los propietarios.</li><li>Intervención, solo con expediente completo y orden específica: la hace el municipio (ante riesgo inminente de colapso), los propietarios (cotización revisada frente al costo de referencia) o se reconoce la ya ejecutada.</li></ol></div>
+            <div class="lp-col lp-cif"><h4>Cifras o resultados</h4><ul class="lp-tiles"><li><b><span data-dato="expedientes">375</span></b><span>expedientes de demolición abiertos</span></li><li><b><span data-dato="demolidas">66</span></b><span>inmuebles demolidos</span></li></ul></div>
           </div>
-        </div>
-        <div class="linea-p" role="tabpanel" id="lp3" aria-labelledby="ln-3" hidden>
-          <div class="linea-p-cab"><p class="linea-p-n">Línea 3 de 8</p><h3>Reparaciones de inmuebles</h3><span class="linea-pres">$92.000 M · 41,8 % del crédito</span></div>
-          <div class="linea-cols">
-            <div class="linea-col"><h4><span>1</span>Qué cubre</h4><ul><li>Obras de reparación estructural y arquitectónica: obra, materiales, transporte, estudios y diseños.</li><li>El aporte se asigna a los propietarios y se paga al contratista o proveedor cuando ejecuta la obra; si la obra ya se hizo, se reembolsa.</li><li>Tope del aporte según el nivel de intervención: Tipo I $5 M, Tipo II $10 M, Tipo III $15 M y Tipo IV $25 M.</li></ul></div>
-            <div class="linea-col"><h4><span>2</span>Cómo lo cubre</h4><ul><li><b>Obras por ejecutar:</b> diagnóstico técnico y costo de referencia (CRR); acto administrativo con el valor del aporte (ARP); cartas de indemnidad y compromisos; ejecución y soportes del contratista; verificación en sitio y pago al contratista.</li><li><b>Obras ya ejecutadas (reembolso):</b> radicación con fotos, facturas y declaración extrajuicio; inspección y revisión frente al CRR; acto administrativo y reembolso al beneficiario.</li><li>El costo de referencia sale de las cantidades de obra medidas en la visita técnica, valoradas con una base común de precios de 19 capítulos de obra.</li></ul><a class="enlace" href="#proceso">Ver el proceso en cinco pasos <i class="mini-c" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></div>
-            <div class="linea-col linea-cif"><h4><span>3</span>Cifras o resultados</h4><ul class="linea-cifras"><li><b><span data-dato="total">7.823</span></b><span>inmuebles visitados</span></li><li><b><span data-dato="req_arp">3.511</span></b><span>requieren aporte (ARP)</span></li><li><b><span data-dato="asig_edif_n">170</span></b><span>asignaciones a edificaciones</span></li><li><b><span data-dato="asig_edif_valor">$2.036.502.715</span></b><span>asignados a edificaciones</span></li></ul></div>
+        </article>
+        <article class="linea-p" role="tabpanel" id="lp3" aria-labelledby="ln-3" hidden>
+          <header class="lp-cab">
+            <span class="lp-num" aria-hidden="true">03</span>
+            <span class="deco lp-forma" aria-hidden="true"></span>
+            <span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>
+            <div class="lp-tit"><p class="linea-p-n">Línea 3 de 8</p><h3>Reparaciones de inmuebles</h3><span class="linea-pres">$92.000 M · 41,8 % del crédito</span></div>
+            <div class="lp-clave"><b><span data-dato="total">7.823</span></b><span>inmuebles visitados</span></div>
+          </header>
+          <div class="lp-cuerpo">
+            <div class="lp-col lp-que"><h4>Qué cubre</h4><ul class="lp-check"><li>Obras de reparación estructural y arquitectónica: obra, materiales, transporte, estudios y diseños.</li><li>El aporte se asigna a los propietarios y se paga al contratista o proveedor cuando ejecuta la obra; si la obra ya se hizo, se reembolsa.</li><li>Tope del aporte según el nivel de intervención: Tipo I $5 M, Tipo II $10 M, Tipo III $15 M y Tipo IV $25 M.</li></ul></div>
+            <div class="lp-col lp-como"><h4>Cómo lo cubre</h4><ol class="lp-pasos"><li><b>Obras por ejecutar:</b> diagnóstico técnico y costo de referencia (CRR); acto administrativo con el valor del aporte (ARP); cartas de indemnidad y compromisos; ejecución y soportes del contratista; verificación en sitio y pago al contratista.</li><li><b>Obras ya ejecutadas (reembolso):</b> radicación con fotos, facturas y declaración extrajuicio; inspección y revisión frente al CRR; acto administrativo y reembolso al beneficiario.</li><li>El costo de referencia sale de las cantidades de obra medidas en la visita técnica, valoradas con una base común de precios de 19 capítulos de obra.</li></ol><a class="enlace" href="#proceso">Ver el proceso en cinco pasos <i class="mini-c" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></div>
+            <div class="lp-col lp-cif"><h4>Cifras o resultados</h4><ul class="lp-tiles"><li><b><span data-dato="total">7.823</span></b><span>inmuebles visitados</span></li><li><b><span data-dato="req_arp">3.511</span></b><span>requieren aporte (ARP)</span></li><li><b><span data-dato="asig_edif_n">170</span></b><span>asignaciones a edificaciones</span></li><li><b><span data-dato="asig_edif_valor">$2.036.502.715</span></b><span>asignados a edificaciones</span></li></ul></div>
           </div>
-        </div>
-        <div class="linea-p" role="tabpanel" id="lp4" aria-labelledby="ln-4" hidden>
-          <div class="linea-p-cab"><p class="linea-p-n">Línea 4 de 8</p><h3>Reconstrucción o adquisición de inmuebles</h3><span class="linea-pres">$45.000 M · 20,5 % del crédito</span></div>
-          <div class="linea-cols">
-            <div class="linea-col"><h4><span>1</span>Qué cubre</h4><ul><li>Aporte por inmueble colapsado o demolido en su totalidad, para reconstruirlo o adquirir otro.</li><li>Valor máximo del aporte: $40 M. Puede aumentar si concurren otras fuentes, sin superar el valor de la solución.</li></ul></div>
-            <div class="linea-col"><h4><span>2</span>Cómo lo cubre</h4><ul><li><b>1.</b> Socialización y elección: reconstruir o comprar.</li><li><b>2.</b> Validación jurídica, documental y de seguros.</li><li><b>3.</b> Valor y acto administrativo de asignación.</li><li><b>4.</b> Soportes y giro directo al tercero.</li><li><b>Modalidades:</b> reconstrucción en el mismo lote (giro al constructor o encargo fiduciario), inmueble nuevo (giro al enajenador o fiduciaria) o inmueble usado (giro al vendedor).</li></ul><a class="enlace" href="#licencias">Ver qué licencia necesita para reconstruir <i class="mini-c" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></div>
-            <div class="linea-col linea-cif"><h4><span>3</span>Cifras o resultados</h4><ul class="linea-cifras"><li><b>1.505</b><span>unidades estimadas con pérdida total</span></li><li><b>1.125</b><span>aportes posibles con los recursos de la línea</span></li><li><b>$40 M</b><span>valor máximo del aporte</span></li></ul></div>
+        </article>
+        <article class="linea-p" role="tabpanel" id="lp4" aria-labelledby="ln-4" hidden>
+          <header class="lp-cab">
+            <span class="lp-num" aria-hidden="true">04</span>
+            <span class="deco lp-forma" aria-hidden="true"></span>
+            <span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16M15 9h3a1 1 0 0 1 1 1v11M9 8h3M9 12h3M9 16h3"/></svg></span>
+            <div class="lp-tit"><p class="linea-p-n">Línea 4 de 8</p><h3>Reconstrucción o adquisición de inmuebles</h3><span class="linea-pres">$45.000 M · 20,5 % del crédito</span></div>
+            <div class="lp-clave"><b>$40 M</b><span>valor máximo del aporte por inmueble</span></div>
+          </header>
+          <div class="lp-cuerpo">
+            <div class="lp-col lp-que"><h4>Qué cubre</h4><ul class="lp-check"><li>Aporte por inmueble colapsado o demolido en su totalidad, para reconstruirlo o adquirir otro.</li><li>Valor máximo del aporte: $40 M. Puede aumentar si concurren otras fuentes, sin superar el valor de la solución.</li></ul></div>
+            <div class="lp-col lp-como"><h4>Cómo lo cubre</h4><ol class="lp-pasos num"><li>Socialización y elección: reconstruir o comprar.</li><li>Validación jurídica, documental y de seguros.</li><li>Valor y acto administrativo de asignación.</li><li>Soportes y giro directo al tercero.</li></ol><p class="lp-nota"><b>Modalidades:</b> reconstrucción en el mismo lote (giro al constructor o encargo fiduciario), inmueble nuevo (giro al enajenador o fiduciaria) o inmueble usado (giro al vendedor).</p><a class="enlace" href="#licencias">Ver qué licencia necesita para reconstruir <i class="mini-c" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></div>
+            <div class="lp-col lp-cif"><h4>Cifras o resultados</h4><ul class="lp-tiles"><li><b>1.505</b><span>unidades estimadas con pérdida total</span></li><li><b>1.125</b><span>aportes posibles con los recursos de la línea</span></li><li><b>$40 M</b><span>valor máximo del aporte</span></li></ul></div>
           </div>
-        </div>
-        <div class="linea-p" role="tabpanel" id="lp5" aria-labelledby="ln-5" hidden>
-          <div class="linea-p-cab"><p class="linea-p-n">Línea 5 de 8</p><h3>Recuperación patrimonial del sector comercial</h3><span class="linea-pres">$24.000 M · 10,9 % del crédito</span></div>
-          <div class="linea-cols">
-            <div class="linea-col"><h4><span>1</span>Qué cubre</h4><ul><li>Reposición de inventarios, equipos y activos perdidos o dañados por el sismo.</li><li>Aplica al comercio formal con matrícula mercantil vigente, al no registrado con local fijo (censo empresarial) y al informal en espacio público (censo oficial de informales damnificados).</li><li>Topes: comercio formal $25 M (severo), $10 M (leve o moderado) y $5 M (básico o menor); comercio informal $2 M.</li></ul></div>
-            <div class="linea-col"><h4><span>2</span>Cómo lo cubre</h4><ul><li><b>Compras por hacer:</b> pago directo al proveedor, con cotizaciones y certificación bancaria.</li><li><b>Compras ya hechas:</b> reembolso con facturas posteriores al 10 de agosto y verificación técnica.</li><li>El dueño del inmueble puede sumar el aporte de reparación.</li></ul></div>
-            <div class="linea-col linea-cif"><h4><span>3</span>Cifras o resultados</h4><ul class="linea-cifras"><li><b>2.000</b><span>comerciantes afectados: 600 con impacto alto y 1.400 con impacto bajo</span></li><li><b><span data-dato="asig_com_n">88</span></b><span>asignaciones a comercio</span></li><li><b><span data-dato="asig_com_valor">$859.898.111</span></b><span>asignados a comercio</span></li></ul></div>
+        </article>
+        <article class="linea-p" role="tabpanel" id="lp5" aria-labelledby="ln-5" hidden>
+          <header class="lp-cab">
+            <span class="lp-num" aria-hidden="true">05</span>
+            <span class="deco lp-forma" aria-hidden="true"></span>
+            <span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></span>
+            <div class="lp-tit"><p class="linea-p-n">Línea 5 de 8</p><h3>Recuperación patrimonial del sector comercial</h3><span class="linea-pres">$24.000 M · 10,9 % del crédito</span></div>
+            <div class="lp-clave"><b><span data-dato="asig_com_n">88</span></b><span>asignaciones a comercio</span></div>
+          </header>
+          <div class="lp-cuerpo">
+            <div class="lp-col lp-que"><h4>Qué cubre</h4><ul class="lp-check"><li>Reposición de inventarios, equipos y activos perdidos o dañados por el sismo.</li><li>Aplica al comercio formal con matrícula mercantil vigente, al no registrado con local fijo (censo empresarial) y al informal en espacio público (censo oficial de informales damnificados).</li><li>Topes: comercio formal $25 M (severo), $10 M (leve o moderado) y $5 M (básico o menor); comercio informal $2 M.</li></ul></div>
+            <div class="lp-col lp-como"><h4>Cómo lo cubre</h4><ol class="lp-pasos"><li><b>Compras por hacer:</b> pago directo al proveedor, con cotizaciones y certificación bancaria.</li><li><b>Compras ya hechas:</b> reembolso con facturas posteriores al 10 de agosto y verificación técnica.</li><li>El dueño del inmueble puede sumar el aporte de reparación.</li></ol></div>
+            <div class="lp-col lp-cif"><h4>Cifras o resultados</h4><ul class="lp-tiles"><li><b>2.000</b><span>comerciantes afectados: 600 con impacto alto y 1.400 con impacto bajo</span></li><li><b><span data-dato="asig_com_n">88</span></b><span>asignaciones a comercio</span></li><li><b><span data-dato="asig_com_valor">$859.898.111</span></b><span>asignados a comercio</span></li></ul></div>
           </div>
-        </div>
-        <div class="linea-p" role="tabpanel" id="lp6" aria-labelledby="ln-6" hidden>
-          <div class="linea-p-cab"><p class="linea-p-n">Línea 6 de 8</p><h3>Estudios y diseños</h3><span class="linea-pres">$10.000 M · 4,5 % del crédito</span></div>
-          <div class="linea-cols">
-            <div class="linea-col"><h4><span>1</span>Qué cubre</h4><ul><li>Financia estudios técnicos y diseños arquitectónicos o de ingeniería para intervenir o reconstruir inmuebles.</li><li>Cuenta dentro del aporte de reparación o reconstrucción y no puede superarlo.</li></ul></div>
-            <div class="linea-col"><h4><span>2</span>Cómo lo cubre</h4><ul><li><b>Equipo de ingenieros:</b> evaluación, valoración y validación de obras.</li><li><b>Equipos sociales:</b> acompañamiento a las familias y verificación de requisitos.</li><li><b>Equipo de apoyo:</b> gestión técnica, social, documental, jurídica y administrativa.</li></ul><a class="enlace" href="#licencias">Ver qué trámite y qué profesionales necesita <i class="mini-c" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></div>
-            <div class="linea-col linea-cif"><h4><span>3</span>Cifras o resultados</h4><ul class="linea-cifras"><li><b>$10.000 M</b><span>recursos de la línea (4,5 % del crédito)</span></li></ul></div>
+        </article>
+        <article class="linea-p" role="tabpanel" id="lp6" aria-labelledby="ln-6" hidden>
+          <header class="lp-cab">
+            <span class="lp-num" aria-hidden="true">06</span>
+            <span class="deco lp-forma" aria-hidden="true"></span>
+            <span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 6 6 20M12 6l6 14M8.4 14.5h7.2"/><circle cx="12" cy="6" r="1.6"/></svg></span>
+            <div class="lp-tit"><p class="linea-p-n">Línea 6 de 8</p><h3>Estudios y diseños</h3><span class="linea-pres">$10.000 M · 4,5 % del crédito</span></div>
+            <div class="lp-clave"><b>$10.000 M</b><span>recursos de la línea</span></div>
+          </header>
+          <div class="lp-cuerpo">
+            <div class="lp-col lp-que"><h4>Qué cubre</h4><ul class="lp-check"><li>Financia estudios técnicos y diseños arquitectónicos o de ingeniería para intervenir o reconstruir inmuebles.</li><li>Cuenta dentro del aporte de reparación o reconstrucción y no puede superarlo.</li></ul></div>
+            <div class="lp-col lp-como"><h4>Cómo lo cubre</h4><ol class="lp-pasos"><li><b>Equipo de ingenieros:</b> evaluación, valoración y validación de obras.</li><li><b>Equipos sociales:</b> acompañamiento a las familias y verificación de requisitos.</li><li><b>Equipo de apoyo:</b> gestión técnica, social, documental, jurídica y administrativa.</li></ol><a class="enlace" href="#licencias">Ver qué trámite y qué profesionales necesita <i class="mini-c" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></div>
+            <div class="lp-col lp-cif"><h4>Cifras o resultados</h4><ul class="lp-tiles"><li><b>$10.000 M</b><span>recursos de la línea (4,5 % del crédito)</span></li></ul></div>
           </div>
-        </div>
-        <div class="linea-p" role="tabpanel" id="lp7" aria-labelledby="ln-7" hidden>
-          <div class="linea-p-cab"><p class="linea-p-n">Línea 7 de 8</p><h3>Recuperación de equipamientos públicos</h3><span class="linea-pres">$10.000 M · 4,5 % del crédito</span></div>
-          <div class="linea-cols">
-            <div class="linea-col"><h4><span>1</span>Qué cubre</h4><ul><li>Estudios, diseños y obras para recuperar los equipamientos públicos afectados.</li></ul></div>
-            <div class="linea-col"><h4><span>2</span>Cómo lo cubre</h4><ul><li><b>Estadio Palogrande:</b> obra física en intervención.</li><li><b>Cable Aéreo:</b> componente técnico ejecutado y obra física en ejecución.</li><li><b>Torre de Chipre</b> y <b>Teatro Los Fundadores:</b> diseños en ejecución.</li><li><b>Expoferias</b> y <b>Edificio del Concejo:</b> obra física en ejecución.</li><li><b>Instituciones educativas:</b> estudios y diseños en ejecución.</li></ul></div>
-            <div class="linea-col linea-cif"><h4><span>3</span>Cifras o resultados</h4><ul class="linea-cifras"><li><b>7</b><span>equipamientos evaluados</span></li><li><b>$10.000 M</b><span>recursos de la línea (4,5 % del crédito)</span></li></ul></div>
+        </article>
+        <article class="linea-p" role="tabpanel" id="lp7" aria-labelledby="ln-7" hidden>
+          <header class="lp-cab">
+            <span class="lp-num" aria-hidden="true">07</span>
+            <span class="deco lp-forma" aria-hidden="true"></span>
+            <span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></span>
+            <div class="lp-tit"><p class="linea-p-n">Línea 7 de 8</p><h3>Recuperación de equipamientos públicos</h3><span class="linea-pres">$10.000 M · 4,5 % del crédito</span></div>
+            <div class="lp-clave"><b>7</b><span>equipamientos públicos en recuperación</span></div>
+          </header>
+          <div class="lp-cuerpo">
+            <div class="lp-col lp-que"><h4>Qué cubre</h4><ul class="lp-check"><li>Estudios, diseños y obras para recuperar los equipamientos públicos afectados.</li></ul></div>
+            <div class="lp-col lp-como"><h4>Cómo lo cubre</h4><ol class="lp-pasos"><li><b>Estadio Palogrande:</b> obra física en intervención.</li><li><b>Cable Aéreo:</b> componente técnico ejecutado y obra física en ejecución.</li><li><b>Torre de Chipre</b> y <b>Teatro Los Fundadores:</b> diseños en ejecución.</li><li><b>Expoferias</b> y <b>Edificio del Concejo:</b> obra física en ejecución.</li><li><b>Instituciones educativas:</b> estudios y diseños en ejecución.</li></ol></div>
+            <div class="lp-col lp-cif"><h4>Cifras o resultados</h4><ul class="lp-tiles"><li><b>7</b><span>equipamientos evaluados</span></li><li><b>$10.000 M</b><span>recursos de la línea (4,5 % del crédito)</span></li></ul></div>
           </div>
-        </div>
-        <div class="linea-p" role="tabpanel" id="lp8" aria-labelledby="ln-8" hidden>
-          <div class="linea-p-cab"><p class="linea-p-n">Línea 8 de 8</p><h3>Recuperación del Alma</h3><span class="linea-pres">$2.000 M · 0,9 % del crédito</span></div>
-          <div class="linea-cols">
-            <div class="linea-col"><h4><span>1</span>Qué cubre</h4><ul><li>Fortalecer el ánimo, el entusiasmo y el sentido de pertenencia, vínculo e identidad de los habitantes y visitantes del municipio.</li></ul></div>
-            <div class="linea-col"><h4><span>2</span>Cómo lo cubre</h4><ul><li><b>Equipos psicosociales:</b> recuperación afectiva, emocional y psicosocial; talleres de contención.</li><li><b>Comunicación:</b> gestión de comunicación y socialización con la ciudadanía.</li><li><b>Recuperación económica:</b> bazares y activaciones comerciales.</li><li><b>Integración social:</b> encuentros culturales, artísticos y deportivos.</li></ul></div>
-            <div class="linea-col linea-cif"><h4><span>3</span>Cifras o resultados</h4><ul class="linea-cifras"><li><b>5</b><span>bazares comerciales con 70 stands</span></li><li><b>7</b><span>jornadas de activación comercial programadas (oct. – dic.)</span></li><li><b>73.948</b><span>asistentes en las seis zonas activadas</span></li><li><b>$1.035,9 M</b><span>en ventas de los comerciantes</span></li><li><b>200</b><span>empresas impactadas</span></li></ul></div>
+        </article>
+        <article class="linea-p" role="tabpanel" id="lp8" aria-labelledby="ln-8" hidden>
+          <header class="lp-cab">
+            <span class="lp-num" aria-hidden="true">08</span>
+            <span class="deco lp-forma" aria-hidden="true"></span>
+            <span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span>
+            <div class="lp-tit"><p class="linea-p-n">Línea 8 de 8</p><h3>Recuperación del Alma</h3><span class="linea-pres">$2.000 M · 0,9 % del crédito</span></div>
+            <div class="lp-clave"><b>73.948</b><span>asistentes a las activaciones comerciales</span></div>
+          </header>
+          <div class="lp-cuerpo">
+            <div class="lp-col lp-que"><h4>Qué cubre</h4><ul class="lp-check"><li>Fortalecer el ánimo, el entusiasmo y el sentido de pertenencia, vínculo e identidad de los habitantes y visitantes del municipio.</li></ul></div>
+            <div class="lp-col lp-como"><h4>Cómo lo cubre</h4><ol class="lp-pasos"><li><b>Equipos psicosociales:</b> recuperación afectiva, emocional y psicosocial; talleres de contención.</li><li><b>Comunicación:</b> gestión de comunicación y socialización con la ciudadanía.</li><li><b>Recuperación económica:</b> bazares y activaciones comerciales.</li><li><b>Integración social:</b> encuentros culturales, artísticos y deportivos.</li></ol></div>
+            <div class="lp-col lp-cif"><h4>Cifras o resultados</h4><ul class="lp-tiles"><li><b>5</b><span>bazares comerciales con 70 stands</span></li><li><b>7</b><span>jornadas de activación comercial programadas (oct. – dic.)</span></li><li><b>73.948</b><span>asistentes en las seis zonas activadas</span></li><li><b>$1.035,9 M</b><span>en ventas de los comerciantes</span></li><li><b>200</b><span>empresas impactadas</span></li></ul></div>
           </div>
-        </div>
+        </article>
         </div>
       </div>
     </div>

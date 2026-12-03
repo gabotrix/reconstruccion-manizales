@@ -136,7 +136,12 @@
       const si = x === t; x.setAttribute('aria-selected', String(si)); x.tabIndex = si ? 0 : -1;
       document.getElementById(x.getAttribute('aria-controls')).hidden = !si;
     });
-    if (mueve && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: quieto ? 'auto' : 'smooth' });
+    // solo se mueve el carrusel (en celular), nunca la página ni la sección
+    const g = t.parentElement;
+    if (mueve && g.scrollWidth > g.clientWidth + 4) {
+      const izq = g.scrollLeft + t.getBoundingClientRect().left - g.getBoundingClientRect().left - (g.clientWidth - t.offsetWidth) / 2;
+      g.scrollTo({ left: izq, behavior: quieto ? 'auto' : 'smooth' });
+    }
   };
   lineasT.forEach((t, i) => {
     t.addEventListener('click', () => eligeLinea(t, true));
