@@ -129,6 +129,24 @@
     });
   });
 
+  // ---------- las ocho líneas de acción: una a la vez (flechas del teclado); en celular la tarjeta elegida queda a la vista
+  const lineasT = $$('.lineas-g [role="tab"]');
+  const eligeLinea = (t, mueve) => {
+    lineasT.forEach(x => {
+      const si = x === t; x.setAttribute('aria-selected', String(si)); x.tabIndex = si ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !si;
+    });
+    if (mueve && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: quieto ? 'auto' : 'smooth' });
+  };
+  lineasT.forEach((t, i) => {
+    t.addEventListener('click', () => eligeLinea(t, true));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); const n = lineasT[(i + d + lineasT.length) % lineasT.length]; eligeLinea(n, true); n.focus();
+    });
+  });
+
   // ---------- pestañas del propósito (con flechas del teclado)
   const tabs = $$('.tabs [role="tab"]');
   const elige = t => {
