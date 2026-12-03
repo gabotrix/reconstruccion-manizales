@@ -5,9 +5,10 @@ Manizales.
 
 ## La página informativa (raíz)
 
-- `index.html`: el diseño 2.0 (principal desde el 2-dic-2026), con la identidad del Centro de Atención del Plan:
-  azul #254C9B, amarillo #F6BA0E y los vectores de la pieza oficial (catedral, montañas y personas) en
-  `img/vectores/`. La pieza original está en el zip `INFI_RECUPERACION` (`.ai` y `.pdf`).
+- `index.html`: el diseño 2.0 (principal desde el 2-dic-2026), con los colores del Centro de Atención del Plan
+  (azul #254C9B y amarillo #F6BA0E). La portada va con la foto de la ciudad, sin vector. La ilustración de la pieza
+  oficial (catedral, montañas y personas) se usa una sola vez, de fondo en «Nuestro propósito»:
+  `img/vectores/catedral-plan-azul.svg`. La pieza original está en el zip `INFI_RECUPERACION` (`.ai` y `.pdf`).
 - Estilos: `css/v2.css` (base), `css/mapa.css` (mapa de comunas) y `css/secciones.css` (proceso, equipo, licencias,
   portada y paleta). Código: `js/pre.js`, `js/ui.js` (animaciones) y `js/app.js` (datos, mapa y tabla).
 - `/home-2/` redirige a la raíz: ahí estuvo la propuesta 2.0 mientras se comparaba.
