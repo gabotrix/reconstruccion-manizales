@@ -209,3 +209,17 @@
 }
 .quieto .hm-raya { transform: none !important; }
 .quieto .hero-ilus img { animation: none; }
+
+/* ================= 2-dic (noche) · portada: la foto de la ciudad de fondo y el vector como complemento ================= */
+.hero-marca > .hero-fondo { position: absolute; inset: -6% 0 0; width: 100%; height: 112%; object-fit: cover; object-position: 30% 45%; z-index: 0; filter: saturate(.75); }
+.hero-marca::after { z-index: 1; background:
+  linear-gradient(90deg, rgba(37, 76, 155, .97) 0%, rgba(37, 76, 155, .9) 34%, rgba(37, 76, 155, .74) 58%, rgba(37, 76, 155, .64) 100%),
+  linear-gradient(0deg, rgba(23, 52, 115, .75) 0%, rgba(23, 52, 115, 0) 38%); }
+.hero-g { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; }
+.hero-ilus { align-self: end; justify-self: end; width: min(100%, 470px); margin-bottom: -40px; }
+.hero-ilus img { max-height: 440px; filter: drop-shadow(0 10px 30px rgba(23, 52, 115, .55)); }
+@media (max-width: 1024px) {
+  .hero-g { grid-template-columns: minmax(0, 1fr); }
+  .hero-marca::after { background: linear-gradient(180deg, rgba(37, 76, 155, .94) 0%, rgba(37, 76, 155, .86) 55%, rgba(37, 76, 155, .6) 100%); }
+  .hero-ilus { justify-self: center; width: min(100%, 360px); margin-bottom: 0; }
+}
