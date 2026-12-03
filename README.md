@@ -74,10 +74,13 @@ La función responde un GET público, sin sesión, con cifras sumadas y nada má
   muestra las columnas de ARP asignados.
 - `comunas` usa el número de la comuna como llave, más `rural` y `sin_ubicar`.
 
-## La ventanilla única (`ventanilla/`)
+## El Centro de atención (`atencion/`)
 
-Ya no se enlaza desde la página (19-nov-2026: no se piden visitas por la web; la atención va por
-`pqr@planrecuperacionmanizales.gov.co`). La carpeta sigue publicada en su dirección.
+Formulario que crea un caso en «Atención y casos» de la plataforma y devuelve su número (ATN-0000). Envía a la función
+pública `ventanilla` (acción `caso`); el código de esa función y su SQL están en `servidor/ventanilla/`. También se
+atiende por `pqr@planrecuperacionmanizales.gov.co`.
+
+La antigua ventanilla única (`ventanilla/`), que permitía pedir visitas por la web, se retiró del sitio el 2-dic-2026.
 
 ## Fotos
 
