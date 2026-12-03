@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Centro de atención: el formulario crea un caso en «Atención y casos» de la plataforma (función pública «ventanilla»). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.manizalesconstruye.camacolcaldas.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Centro de atención · Plan de Recuperación Manizales</title>
+<meta name="description" content="Centro de atención del Plan de Recuperación Manizales: formulario para personas y comercios afectados por el sismo del 10 de agosto de 2026.">
+<meta name="theme-color" content="#254c9b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23254c9b'/%3E%3Cpath d='M18 44 32 18l14 26' stroke='%23f6ba0e' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../css/v2.css">
+<link rel="stylesheet" href="../css/atencion.css">
+<script src="../js/pre.js"></script>
+<script src="../js/ui.js" defer></script>
+<script src="../js/atencion.js" defer></script>
+</head>
+<body class="pag-atencion">
+<a class="saltar" href="#formulario">Saltar al formulario</a>
+
+<header class="cab" id="cab">
+  <div class="cont cab-g">
+    <a class="marca" href="../" aria-label="Plan de Recuperación Manizales · Alcaldía de Manizales, inicio">
+      <img src="../img/mzl-alcaldia.webp" alt="Manizales del alma · Alcaldía de Manizales" width="705" height="200">
+    </a>
+    <a class="btn btn-linea btn-chico at-volver" href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Volver al inicio</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="sec-panel at-sec" aria-labelledby="h-atencion">
+    <div class="panel-noche at-panel">
+      <span class="deco p-puntos" aria-hidden="true"></span>
+      <div class="cont at-g">
+
+        <!-- ============ a la izquierda: de qué se trata ============ -->
+        <div class="at-info">
+          <p class="pildora pildora-osc" data-r>Centro de atención</p>
+          <h1 id="h-atencion" class="t-l claro" data-split>Cuéntenos su <span class="amarillo">caso</span></h1>
+          <p class="at-lead" data-r>Personas y comercios afectados por el sismo pueden escribirnos para pedir acompañamiento, hacer una consulta o presentar una petición, queja o reclamo (PQR).</p>
+          <ol class="at-pasos" data-r>
+            <li><span>1</span>Diligencie el formulario con sus datos y los de la afectación.</li>
+            <li><span>2</span>Al enviarlo recibe un número de caso.</li>
+            <li><span>3</span>Su caso queda registrado para el equipo del Plan de Recuperación.</li>
+          </ol>
+          <div class="at-correo" data-r>
+            <p>También puede escribirnos al correo</p>
+            <a class="btn btn-blanco btn-chico btn-largo" href="mailto:pqr@planrecuperacionmanizales.gov.co"><span>pqr@planrecuperacionmanizales.gov.co</span><i class="btn-c" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+          </div>
+        </div>
+
+        <!-- ============ a la derecha: el formulario ============ -->
+        <div class="at-card" data-r>
+          <form class="at-form" id="formulario" novalidate>
+
+            <fieldset class="at-grupo">
+              <legend><span class="at-n" aria-hidden="true">01</span>Sus datos</legend>
+              <div class="at-campos">
+                <div class="campo" data-campo="nombre">
+                  <label for="f-nombre">Nombre completo</label>
+                  <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="120" required aria-describedby="e-nombre">
+                  <p class="campo-error" id="e-nombre" hidden></p>
+                </div>
+                <div class="campo" data-campo="documento">
+                  <label for="f-documento">Número de documento</label>
+                  <input id="f-documento" name="documento" type="text" inputmode="numeric" autocomplete="off" maxlength="15" required aria-describedby="e-documento">
+                  <p class="campo-error" id="e-documento" hidden></p>
+                </div>
+                <div class="campo" data-campo="celular">
+                  <label for="f-celular">Celular o WhatsApp</label>
+                  <input id="f-celular" name="celular" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" required aria-describedby="e-celular">
+                  <p class="campo-error" id="e-celular" hidden></p>
+                </div>
+                <div class="campo" data-campo="correo">
+                  <label for="f-correo">Correo electrónico <i>(opcional)</i></label>
+                  <input id="f-correo" name="correo" type="email" autocomplete="email" maxlength="120" aria-describedby="e-correo">
+                  <p class="campo-error" id="e-correo" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="at-grupo">
+              <legend><span class="at-n" aria-hidden="true">02</span>La afectación</legend>
+              <div class="at-campos">
+                <div class="campo ancho" data-campo="afectado" role="radiogroup" aria-labelledby="l-afectado" aria-describedby="e-afectado">
+                  <p class="campo-t" id="l-afectado">¿Qué resultó afectado?</p>
+                  <div class="op-g">
+                    <label class="op">
+                      <input type="radio" name="afectado" value="inmueble" required>
+                      <span class="op-c"><i class="op-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i><span>Vivienda u otro inmueble</span></span>
+                    </label>
+                    <label class="op">
+                      <input type="radio" name="afectado" value="comercio">
+                      <span class="op-c"><i class="op-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></i><span>Establecimiento comercial</span></span>
+                    </label>
+                  </div>
+                  <p class="campo-error" id="e-afectado" hidden></p>
+                </div>
+                <div class="campo" data-campo="direccion">
+                  <label for="f-direccion">Dirección del inmueble o del comercio</label>
+                  <input id="f-direccion" name="direccion" type="text" autocomplete="street-address" maxlength="160" required aria-describedby="e-direccion">
+                  <p class="campo-error" id="e-direccion" hidden></p>
+                </div>
+                <div class="campo" data-campo="barrio">
+                  <label for="f-barrio">Barrio o vereda <i>(opcional)</i></label>
+                  <input id="f-barrio" name="barrio" type="text" maxlength="80">
+                </div>
+                <div class="campo ancho" data-campo="visita" role="radiogroup" aria-labelledby="l-visita" aria-describedby="e-visita">
+                  <p class="campo-t" id="l-visita">¿Ya le hicieron la visita técnica?</p>
+                  <div class="seg">
+                    <label class="seg-o"><input type="radio" name="visita" value="si" required><span>Sí</span></label>
+                    <label class="seg-o"><input type="radio" name="visita" value="no"><span>No</span></label>
+                    <label class="seg-o"><input type="radio" name="visita" value="no_sabe"><span>No sé</span></label>
+                  </div>
+                  <p class="campo-error" id="e-visita" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="at-grupo">
+              <legend><span class="at-n" aria-hidden="true">03</span>Su caso</legend>
+              <div class="at-campos">
+                <div class="campo ancho" data-campo="caso_previo">
+                  <label for="f-previo">Si ya tiene un caso o radicado, escriba el número <i>(opcional)</i></label>
+                  <input id="f-previo" name="caso_previo" type="text" autocomplete="off" maxlength="60">
+                </div>
+                <div class="campo ancho" data-campo="descripcion">
+                  <label for="f-descripcion">Describa la afectación y lo que necesita</label>
+                  <textarea id="f-descripcion" name="descripcion" rows="6" maxlength="1500" required aria-describedby="e-descripcion c-descripcion"></textarea>
+                  <p class="campo-cuenta" id="c-descripcion"><span id="n-descripcion">0</span> de 1.500 caracteres</p>
+                  <p class="campo-error" id="e-descripcion" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="at-trampa" aria-hidden="true">
+              <label for="f-sitio">Sitio web</label>
+              <input id="f-sitio" name="sitio" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="campo at-autoriza" data-campo="autoriza">
+              <label class="marca-c">
+                <input type="checkbox" name="autoriza" required aria-describedby="e-autoriza">
+                <span class="marca-caja" aria-hidden="true"></span>
+                <span>Autorizo a la Alcaldía de Manizales y a sus aliados a tratar mis datos personales para atender este caso, según la Ley 1581 de 2012.</span>
+              </label>
+              <p class="campo-error" id="e-autoriza" hidden></p>
+            </div>
+
+            <p class="at-aviso" id="at-aviso" role="alert" hidden></p>
+
+            <div class="at-pie">
+              <button class="btn btn-osc" type="submit" id="at-enviar"><span>Enviar mi caso</span><i class="btn-c" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+              <p class="at-nota">Los campos que no dicen «opcional» son obligatorios.</p>
+            </div>
+          </form>
+
+          <!-- ============ después de enviar ============ -->
+          <div class="at-listo" id="at-listo" tabindex="-1" hidden>
+            <span class="at-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h2 class="t-m" id="at-listo-t">Su caso quedó registrado</h2>
+            <div class="at-codigo">
+              <span>Número de caso</span>
+              <b id="at-codigo">ATN-0000</b>
+            </div>
+            <p>Guarde este número: con él se identifica su caso en el Plan de Recuperación.</p>
+            <a class="btn btn-osc" href="../"><span>Volver al inicio</span><i class="btn-c" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="cont">
+    <img class="pie-logo" src="../img/mzl-alcaldia.webp" alt="Manizales del alma · Alcaldía de Manizales" width="705" height="200">
+    <p>Plan de Recuperación Manizales - Alcaldía de Manizales 2026</p>
+  </div>
+</footer>
+</body>
+</html>
