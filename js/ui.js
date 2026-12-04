@@ -181,3 +181,18 @@
     });
   });
 })();
+
+// (4-dic) Video de la plataforma: botón grande de play sobre la portada; los controles del navegador aparecen al reproducir.
+// Sin JS queda el video con sus controles normales.
+(() => {
+  const v = document.getElementById('video-plataforma'), b = document.querySelector('.video-play');
+  if (!v || !b) return;
+  v.controls = false; b.hidden = false;
+  b.addEventListener('click', () => {
+    v.controls = true;
+    const p = v.play(); if (p && p.catch) p.catch(() => { b.hidden = false; });
+    v.focus({ preventScroll: true });
+  });
+  v.addEventListener('play', () => { b.hidden = true; v.controls = true; });
+  v.addEventListener('ended', () => { v.controls = false; v.load(); b.hidden = false; }); // vuelve la portada
+})();

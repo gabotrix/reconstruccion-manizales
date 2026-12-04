@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- v2.0 (prueba local). Lee sus propios archivos (datos/) y las cifras públicas en vivo del servidor de la plataforma. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.manizalesconstruye.camacolcaldas.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.manizalesconstruye.camacolcaldas.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Plan de Recuperación Manizales</title>
 <meta name="description" content="Plan de Recuperación Manizales: contribuimos a la recuperación de los inmuebles y comercios afectados por el sismo del 10 de agosto de 2026. Cifras en línea, aportes asignados y licencias de construcción.">
@@ -92,6 +92,27 @@
             <b data-dato="asig_total_n" data-cuenta>92</b>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIDEO DE LA PLATAFORMA (4-dic-2026) · no se descarga hasta que le dan play ============ -->
+  <section class="sec sec-video" id="video" aria-labelledby="h-video">
+    <div class="cont">
+      <div class="cabeza-dos">
+        <div>
+          <p class="pildora" data-r>En video</p>
+          <h2 id="h-video" class="t-l" data-split>Conozca la <span class="marcador">plataforma</span></h2>
+        </div>
+        <p class="video-dura" data-r><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1:45 · con narración</p>
+      </div>
+      <div class="video-marco" data-r>
+        <video id="video-plataforma" controls playsinline preload="none" poster="video/plataforma-recuperacion-manizales-portada.webp" width="1920" height="1080">
+          <source src="video/plataforma-recuperacion-manizales-720p.mp4" type="video/mp4" media="(max-width: 768px)">
+          <source src="video/plataforma-recuperacion-manizales-1080p.mp4" type="video/mp4">
+          Su navegador no puede reproducir este video. <a href="video/plataforma-recuperacion-manizales-720p.mp4">Descárguelo aquí</a>.
+        </video>
+        <button class="video-play" type="button" hidden aria-label="Ver el video de la plataforma, 1 minuto 45 segundos"><span class="video-play-in" aria-hidden="true"><span class="video-play-c"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="video-play-t">Ver el video</span></span></button>
       </div>
     </div>
   </section>
@@ -673,7 +694,7 @@
 
   <!-- ============ ATENCIÓN · PQR (tarjeta de vidrio sobre foto) ============ -->
   <section class="atencion" id="contacto" aria-labelledby="h-contacto">
-    <img class="atencion-foto" src="img/fotos/entregas/grupo-entrega-2.jpg" alt="" width="1280" height="854" loading="lazy">
+    <img class="atencion-foto" src="img/fotos/centro-atencion.jpg" srcset="img/fotos/centro-atencion-1200.jpg 1200w, img/fotos/centro-atencion.jpg 2400w" sizes="100vw" alt="Personas atendidas en el Centro de Atención del Plan de Recuperación Manizales" width="2400" height="1120" loading="lazy">
     <div class="cont">
       <div class="vidrio vidrio-claro atencion-card" data-r>
         <div class="atencion-cab">
