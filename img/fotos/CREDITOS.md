@@ -11,3 +11,5 @@
 
 Las de Wikimedia exigen poner autor y licencia en la página (pie: «Fotos: …»). Las de Pexels no lo exigen, pero se
 agradecen igual.
+
+| centro-atencion.jpg, centro-atencion-1200.jpg | Plan de Recuperación Manizales | Propia, enviada para la página el 4-dic-2026 | Centro de Atención (sección «Centro de atención» del inicio) |

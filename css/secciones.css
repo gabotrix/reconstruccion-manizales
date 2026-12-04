@@ -192,3 +192,38 @@
   .hero-img::after { background: linear-gradient(180deg, rgba(37, 76, 155, .95) 0%, rgba(37, 76, 155, .88) 60%, rgba(37, 76, 155, .62) 100%); }
 }
 .hero-img .d-puntos { display: none; }
+
+/* ================= 4-dic · video de la plataforma, después de la portada ================= */
+.sec-video { padding-bottom: clamp(40px, 5vw, 72px); }
+.video-dura { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 10px 18px; border-radius: 999px; background: var(--fondo); font: 600 14px var(--f-titulo); color: var(--noche); }
+.video-dura svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.video-marco { position: relative; isolation: isolate; container-type: inline-size; }
+/* forma amarilla sesgada que asoma detrás de la esquina, como en la portada */
+.video-marco::before { content: ""; position: absolute; z-index: -1; right: -26px; bottom: -26px; width: clamp(160px, 22vw, 300px); height: clamp(90px, 11vw, 150px); background: var(--amarillo); border-radius: 30px; transform: skewX(-30deg); }
+.video-marco video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radio); background: var(--noche); box-shadow: 0 40px 80px -40px rgba(8, 22, 58, .55); }
+/* el botón cubre todo el video; la píldora va abajo al centro, en el espacio libre de la portada (entre logos y figuras) */
+.video-play { position: absolute; inset: 0; border: 0; padding: 0; background: transparent; border-radius: var(--radio); cursor: pointer; color: #fff; }
+.video-play[hidden] { display: none; }
+.video-play-in { position: absolute; left: 48%; bottom: 7%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 6px 22px 6px 6px; border-radius: 999px; background: rgba(23, 52, 115, .42); border: 1px solid rgba(255, 255, 255, .28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .45); white-space: nowrap; transition: background .4s var(--ease); }
+.video-play-c { position: relative; width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--amarillo); color: var(--noche); transition: transform .5s var(--ease); }
+.video-play-c::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--amarillo); animation: pulso 2.4s ease-out infinite; }
+.video-play-c svg { width: 22px; height: 22px; margin-left: 3px; fill: currentColor; }
+.video-play-t { font: 700 15px var(--f-titulo); letter-spacing: .01em; }
+.video-play:hover .video-play-in { background: rgba(23, 52, 115, .62); }
+.video-play:hover .video-play-c { transform: scale(1.08); }
+.video-play:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 4px; }
+.quieto .video-play-c::after { animation: none; opacity: 0; }
+/* video angosto: solo el círculo, para no tapar los logos de la portada */
+@container (max-width: 900px) {
+  .video-play-in { padding: 6px; gap: 0; }
+  .video-play-t { display: none; }
+}
+@container (max-width: 560px) {
+  .video-play-in { bottom: 6%; padding: 5px; }
+  .video-play-c { width: 46px; height: 46px; }
+  .video-play-c svg { width: 20px; height: 20px; }
+}
+@media (max-width: 760px) {
+  .video-marco::before { right: -14px; bottom: -16px; }
+  .video-marco video, .video-play { border-radius: 20px; }
+}
