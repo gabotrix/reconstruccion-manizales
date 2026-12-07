@@ -9,7 +9,8 @@
 //                  autoriza: true, sitio: "" }          → radicado VU-AAAA-NNNNN en solicitudes_sin_visita
 //   seguimiento  { radicado, documento }                → estado de esa solicitud
 //   caso         { nombre, documento, celular, correo?, afectado: inmueble|comercio, direccion, barrio?,
-//                  visita: si|no|no_sabe, caso_previo?, descripcion, autoriza: true, sitio: "" }
+//                  visita: si|no|no_sabe, caso_previo?, descripcion, autoriza: true, sitio: "",
+//                  calidad?: propietario|poseedor|arrendatario|familiar, estado_actual? (7-dic) }
 //                                                       → caso ATN-NNNN en atencion_casos («Atención y casos» de la sala)
 //                  (3-dic-2026, Manuel: formulario del Centro de atención de planrecuperacionmanizales.gov.co/atencion/)
 // `sitio` es un campo trampa: la página lo deja vacío y oculto; si llega con algo, es un robot.
@@ -92,6 +93,7 @@ Deno.serve(async (req) => {
         correo: texto(c.correo, 120), afectado: texto(c.afectado, 20), direccion: texto(c.direccion, 160),
         barrio: texto(c.barrio, 80), visita: texto(c.visita, 20), caso_previo: texto(c.caso_previo, 60),
         descripcion: texto(c.descripcion, 1500),
+        calidad: texto(c.calidad, 20), estado_actual: texto(c.estado_actual, 30),   // 7-dic (Manuel)
       };
       r = await db.rpc("ventanilla_caso", { p, p_ip: ip });
       break;

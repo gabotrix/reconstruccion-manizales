@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Montserrat:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="../css/v2.css">
-<link rel="stylesheet" href="../css/atencion.css">
+<link rel="stylesheet" href="../css/atencion.css?v=20261207">
 <script src="../js/pre.js"></script>
 <script src="../js/ui.js" defer></script>
-<script src="../js/atencion.js" defer></script>
+<script src="../js/atencion.js?v=20261207" defer></script>
 </head>
 <body class="pag-atencion">
 <a class="saltar" href="#formulario">Saltar al formulario</a>
@@ -80,6 +80,16 @@
                   <input id="f-correo" name="correo" type="email" autocomplete="email" maxlength="120" aria-describedby="e-correo">
                   <p class="campo-error" id="e-correo" hidden></p>
                 </div>
+                <div class="campo ancho" data-campo="calidad" role="radiogroup" aria-labelledby="l-calidad" aria-describedby="e-calidad">
+                  <p class="campo-t" id="l-calidad">¿Usted qué es del inmueble o del comercio afectado?</p>
+                  <div class="seg seg-largo">
+                    <label class="seg-o"><input type="radio" name="calidad" value="propietario" required><span>Propietario</span></label>
+                    <label class="seg-o"><input type="radio" name="calidad" value="poseedor"><span>Poseedor</span></label>
+                    <label class="seg-o"><input type="radio" name="calidad" value="arrendatario"><span>Arrendatario</span></label>
+                    <label class="seg-o"><input type="radio" name="calidad" value="familiar"><span>Familiar del afectado</span></label>
+                  </div>
+                  <p class="campo-error" id="e-calidad" hidden></p>
+                </div>
               </div>
             </fieldset>
 
@@ -100,6 +110,25 @@
                   </div>
                   <p class="campo-error" id="e-afectado" hidden></p>
                 </div>
+                <div class="campo ancho" data-campo="estado_inmueble" role="radiogroup" aria-labelledby="l-estado_inmueble" aria-describedby="e-estado_inmueble" hidden>
+                  <p class="campo-t" id="l-estado_inmueble">¿Cómo está hoy el inmueble?</p>
+                  <div class="seg seg-largo">
+                    <label class="seg-o"><input type="radio" name="estado_inmueble" value="inicio_reparaciones"><span>Ya inició reparaciones</span></label>
+                    <label class="seg-o"><input type="radio" name="estado_inmueble" value="demolido"><span>Fue demolido</span></label>
+                    <label class="seg-o"><input type="radio" name="estado_inmueble" value="amenaza_colapso"><span>Amenaza colapso</span></label>
+                    <label class="seg-o"><input type="radio" name="estado_inmueble" value="ninguna"><span>Ninguna de las anteriores</span></label>
+                  </div>
+                  <p class="campo-error" id="e-estado_inmueble" hidden></p>
+                </div>
+                <div class="campo ancho" data-campo="estado_comercio" role="radiogroup" aria-labelledby="l-estado_comercio" aria-describedby="e-estado_comercio" hidden>
+                  <p class="campo-t" id="l-estado_comercio">¿Cómo está hoy el comercio?</p>
+                  <div class="seg seg-largo">
+                    <label class="seg-o"><input type="radio" name="estado_comercio" value="mismo_lugar"><span>Está operando en el mismo lugar</span></label>
+                    <label class="seg-o"><input type="radio" name="estado_comercio" value="otro_local"><span>Está operando en otro local</span></label>
+                    <label class="seg-o"><input type="radio" name="estado_comercio" value="sin_abrir"><span>No ha vuelto a abrir</span></label>
+                  </div>
+                  <p class="campo-error" id="e-estado_comercio" hidden></p>
+                </div>
                 <div class="campo" data-campo="direccion">
                   <label for="f-direccion">Dirección del inmueble o del comercio</label>
                   <input id="f-direccion" name="direccion" type="text" autocomplete="street-address" maxlength="160" required aria-describedby="e-direccion">
@@ -110,7 +139,7 @@
                   <input id="f-barrio" name="barrio" type="text" maxlength="80">
                 </div>
                 <div class="campo ancho" data-campo="visita" role="radiogroup" aria-labelledby="l-visita" aria-describedby="e-visita">
-                  <p class="campo-t" id="l-visita">¿Ya le hicieron la visita técnica?</p>
+                  <p class="campo-t" id="l-visita">¿Ya le hicieron visita técnica para valorar sus afectaciones?</p>
                   <div class="seg">
                     <label class="seg-o"><input type="radio" name="visita" value="si" required><span>Sí</span></label>
                     <label class="seg-o"><input type="radio" name="visita" value="no"><span>No</span></label>

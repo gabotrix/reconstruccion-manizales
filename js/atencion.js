@@ -16,7 +16,11 @@
     documento: () => { const d = digitos(val('documento')); return d.length >= 5 && d.length <= 15 ? '' : 'Escriba el número de documento, solo con números.'; },
     celular: () => { const d = digitos(val('celular')); return d.length >= 7 && d.length <= 12 ? '' : 'Escriba un número de celular, solo con números.'; },
     correo: () => !val('correo') || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('correo')) ? '' : 'Revise el correo: le falta algo.',
+    calidad: () => val('calidad') ? '' : 'Elija una opción.',
     afectado: () => val('afectado') ? '' : 'Elija una de las dos opciones.',
+    // (7-dic) el estado de hoy: solo se pregunta el que corresponde a lo que resultó afectado
+    estado_inmueble: () => val('afectado') !== 'inmueble' || val('estado_inmueble') ? '' : 'Elija una opción.',
+    estado_comercio: () => val('afectado') !== 'comercio' || val('estado_comercio') ? '' : 'Elija una opción.',
     direccion: () => val('direccion').length >= 5 ? '' : 'Escriba la dirección del inmueble o del comercio.',
     visita: () => val('visita') ? '' : 'Elija una opción.',
     descripcion: () => val('descripcion').length >= 10 ? '' : 'Describa la afectación y lo que necesita.',
@@ -30,11 +34,26 @@
     p.textContent = error; p.hidden = !error;
     caja.querySelectorAll('input, textarea').forEach(e => error ? e.setAttribute('aria-invalid', 'true') : e.removeAttribute('aria-invalid'));
   }
-  const revisa = nombre => { const e = REGLAS[nombre](); marca(nombre, e); return !e; };
+  // (7-dic) si la página en caché no trae un campo, no se exige
+  const revisa = nombre => { if (!f.querySelector(`[data-campo="${nombre}"]`)) return true; const e = REGLAS[nombre](); marca(nombre, e); return !e; };
 
   // el error de un campo se quita apenas se corrige
   f.addEventListener('input', e => { const n = e.target.name; if (REGLAS[n] && f.querySelector(`[data-campo="${n}"]`).classList.contains('mal')) revisa(n); });
   f.addEventListener('change', e => { const n = e.target.name; if (REGLAS[n] && f.querySelector(`[data-campo="${n}"]`).classList.contains('mal')) revisa(n); });
+
+  // (7-dic) las preguntas del estado de hoy cambian según sea vivienda o comercio
+  const estados = { inmueble: f.querySelector('[data-campo="estado_inmueble"]'), comercio: f.querySelector('[data-campo="estado_comercio"]') };
+  const muestraEstado = () => {
+    const a = val('afectado');
+    for (const k in estados) {
+      if (!estados[k]) continue;
+      const ver = k === a;
+      if (!ver && !estados[k].hidden) { estados[k].querySelectorAll('input').forEach(i => { i.checked = false; }); marca('estado_' + k, ''); }
+      estados[k].hidden = !ver;
+    }
+  };
+  f.addEventListener('change', e => { if (e.target.name === 'afectado') muestraEstado(); });
+  f.addEventListener('reset', () => setTimeout(muestraEstado));
 
   const cuenta = document.getElementById('n-descripcion');
   f.elements.descripcion.addEventListener('input', e => { cuenta.textContent = e.target.value.length.toLocaleString('es-CO'); });
@@ -62,7 +81,8 @@
     }
     const cuerpo = {
       accion: 'caso', nombre: val('nombre'), documento: digitos(val('documento')), celular: digitos(val('celular')), correo: val('correo'),
-      afectado: val('afectado'), direccion: val('direccion'), barrio: val('barrio'), visita: val('visita'),
+      calidad: val('calidad'), afectado: val('afectado'),
+      estado_actual: val('afectado') === 'comercio' ? val('estado_comercio') : val('estado_inmueble'), direccion: val('direccion'), barrio: val('barrio'), visita: val('visita'),
       caso_previo: val('caso_previo'), descripcion: val('descripcion'), autoriza: true, sitio: val('sitio'),
     };
     enviando = true; boton.disabled = true;

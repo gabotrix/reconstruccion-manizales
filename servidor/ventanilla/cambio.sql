@@ -6,6 +6,9 @@
 -- responde el número del caso (ATN-0000) o un error corto.
 -- Protecciones: 6 casos al día por IP, y la misma persona con la misma dirección no abre dos casos en 7 días.
 -- Idempotente: se puede correr dos veces sin daño (create or replace + permisos). No toca filas existentes.
+-- 7-dic-2026 (Manuel): la calidad del solicitante (propietario, poseedor, arrendatario, familiar) va a solicitante_calidad,
+-- y el estado de hoy del inmueble (inició reparaciones, demolido, amenaza colapso) o del comercio (opera en el mismo lugar,
+-- en otro local, sin abrir) va en la descripción. Los dos son opcionales aquí: una página vieja en caché no los manda.
 
 create or replace function public.ventanilla_caso(p jsonb, p_ip text)
  returns jsonb
@@ -25,6 +28,9 @@ declare
   v_previo text := nullif(left(btrim(coalesce(p->>'caso_previo', '')), 60), '');
   v_que text := nullif(left(btrim(coalesce(p->>'descripcion', '')), 1500), '');
   v_que_es text;
+  v_calidad text := lower(btrim(coalesce(p->>'calidad', '')));
+  v_estado text := lower(btrim(coalesce(p->>'estado_actual', '')));
+  v_estado_t text;
   v_n int; v_ya int; v_id bigint; v_cons int;
 begin
   if v_nombre is null or length(v_nombre) < 3
@@ -38,6 +44,12 @@ begin
   end if;
   if v_correo is not null and v_correo !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then v_correo := null; end if;
   v_que_es := case v_afectado when 'comercio' then 'establecimiento comercial' else 'vivienda u otro inmueble' end;
+  if v_calidad not in ('propietario', 'poseedor', 'arrendatario', 'familiar') then v_calidad := null; end if;
+  v_estado_t := case when v_afectado = 'inmueble' then case v_estado when 'inicio_reparaciones' then 'Ya inició reparaciones'
+                       when 'demolido' then 'Fue demolido' when 'amenaza_colapso' then 'Amenaza colapso'
+                       when 'ninguna' then 'Ninguna de las anteriores (no ha iniciado reparaciones, no fue demolido ni amenaza colapso)' end
+                     else case v_estado when 'mismo_lugar' then 'Está operando en el mismo lugar'
+                       when 'otro_local' then 'Está operando en otro local' when 'sin_abrir' then 'No ha vuelto a abrir' end end;
 
   -- Tope: 6 casos al día desde una misma IP.
   select count(*) into v_n from ventanilla_eventos
@@ -57,13 +69,15 @@ begin
     return jsonb_build_object('codigo', 'ATN-' || lpad(v_ya::text, 4, '0'), 'repetida', true);
   end if;
 
-  insert into atencion_casos (tipo, canal, solicitante_nombre, solicitante_documento, telefono, correo, direccion, barrio,
-                              asunto, descripcion, estado, origen, creado_por)
-  values ('atencion', 'Página web (automático)', v_nombre, v_doc, v_cel, v_correo, v_dir, v_barrio,
+  insert into atencion_casos (tipo, canal, solicitante_nombre, solicitante_documento, solicitante_calidad, telefono, correo,
+                              direccion, barrio, asunto, descripcion, estado, origen, creado_por)
+  values ('atencion', 'Página web (automático)', v_nombre, v_doc, v_calidad, v_cel, v_correo, v_dir, v_barrio,
           'Caso enviado por la página web · ' || v_que_es,
           v_que || E'\n\n' || concat_ws(E'\n',
+            'Quien escribe es: ' || case v_calidad when 'familiar' then 'familiar del afectado' else v_calidad end,
             'Afectación en: ' || v_que_es,
-            '¿Ya le hicieron la visita técnica?: ' || case v_visita when 'si' then 'Sí' when 'no' then 'No' else 'No sabe' end,
+            'Cómo está hoy: ' || v_estado_t,
+            '¿Ya le hicieron visita técnica para valorar sus afectaciones?: ' || case v_visita when 'si' then 'Sí' when 'no' then 'No' else 'No sabe' end,
             'Caso o radicado anterior: ' || v_previo),
           'nuevo', 'pagina_web', 'Automático · página web')
   returning id, consecutivo into v_id, v_cons;
