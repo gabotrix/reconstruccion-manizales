@@ -56,6 +56,8 @@
 .seg-o { position: relative; cursor: pointer; }
 .seg-o span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1.5px solid var(--borde); border-radius: 999px; background: var(--fondo); font: 600 15px var(--f-titulo); color: var(--noche); transition: background .3s, border-color .3s, color .3s; }
 .seg-o:hover span { border-color: var(--noche); }
+/* (7-dic) opciones de texto largo: en el celular van de a una por renglón */
+.seg-largo .seg-o span { padding: 0 20px; text-align: center; line-height: 1.25; }
 .seg-o input:checked + span { background: var(--noche); border-color: var(--noche); color: #fff; }
 
 /* autorización de datos */
@@ -112,6 +114,8 @@
   .op-c { min-height: 66px; }
   .seg-o { flex: 1 1 0; }
   .seg-o span { width: 100%; justify-content: center; padding: 0 12px; }
+  .seg-largo .seg-o { flex: 1 1 100%; }
+  .seg-largo .seg-o span { justify-content: flex-start; padding: 8px 18px; }
 }
 
 /* ---------- en el inicio: los dos botones del Centro de atención ---------- */
