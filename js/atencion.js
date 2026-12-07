@@ -34,7 +34,8 @@
     p.textContent = error; p.hidden = !error;
     caja.querySelectorAll('input, textarea').forEach(e => error ? e.setAttribute('aria-invalid', 'true') : e.removeAttribute('aria-invalid'));
   }
-  const revisa = nombre => { const e = REGLAS[nombre](); marca(nombre, e); return !e; };
+  // (7-dic) si la página en caché no trae un campo, no se exige
+  const revisa = nombre => { if (!f.querySelector(`[data-campo="${nombre}"]`)) return true; const e = REGLAS[nombre](); marca(nombre, e); return !e; };
 
   // el error de un campo se quita apenas se corrige
   f.addEventListener('input', e => { const n = e.target.name; if (REGLAS[n] && f.querySelector(`[data-campo="${n}"]`).classList.contains('mal')) revisa(n); });
@@ -45,6 +46,7 @@
   const muestraEstado = () => {
     const a = val('afectado');
     for (const k in estados) {
+      if (!estados[k]) continue;
       const ver = k === a;
       if (!ver && !estados[k].hidden) { estados[k].querySelectorAll('input').forEach(i => { i.checked = false; }); marca('estado_' + k, ''); }
       estados[k].hidden = !ver;
