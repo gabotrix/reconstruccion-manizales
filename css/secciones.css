@@ -184,7 +184,7 @@
 }
 .hero-img .d-puntos { display: none; }
 
-/* ================= 4-dic · video de la plataforma, después de la portada ================= */
+/* ================= 4-dic · video de la plataforma, después de las cifras (22-dic) ================= */
 .sec-video { padding-bottom: clamp(40px, 5vw, 72px); }
 .video-dura { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 10px 18px; border-radius: 999px; background: var(--fondo); font: 600 14px var(--f-titulo); color: var(--noche); }
 .video-dura svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
