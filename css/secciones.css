@@ -1,11 +1,6 @@
 /* ================= 20-nov · tarjeta de asignaciones, el proceso (línea de tiempo) y el equipo (bento) ================= */
 
 /* la tarjeta de asignaciones de la portada: la foto entera arriba y el vidrio como franja abajo */
-.cif-c > img { object-position: 50% 26%; }
-.cif-c-in { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; padding: 14px 18px; border-radius: 20px;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
-.cif-c-in span { margin: 0; font-size: 14px; }
-.cif-c-in b { font-size: clamp(28px, 2.4vw, 38px); }
 
 /* ---------- el proceso: foto fija a la izquierda, línea de tiempo a la derecha ---------- */
 .proc-g { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 48px clamp(40px, 6vw, 96px); align-items: start; }
@@ -91,7 +86,6 @@
   .hito.activo .hito-c { transform: none; }
   .bento { grid-template-columns: minmax(0, 1fr); }
   .b-b, .b-c { grid-column: auto; }
-  .cif-c-in b { font-size: 30px; }
 }
 .quieto .hito .hito-c { opacity: 1 !important; }
 
@@ -99,9 +93,6 @@
 
 /* ================= 20-nov (tarde): titular, tarjeta «en línea» y guía de licencias ================= */
 .t-hero { font-size: clamp(40px, 5.5vw, 84px); max-width: none !important; }
-.cif-a-tile { display: flex; align-items: flex-end; padding: 16px; }
-.tile-cruces { position: absolute; inset: auto 14px 52px auto; width: 88px; height: 66px; background-image: var(--cruces); background-size: 22px 22px; opacity: .35; transform: none; }
-.tile-vivo { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #fff; font: 700 12px var(--f-titulo); letter-spacing: .08em; text-transform: uppercase; }
 
 .lic-guia { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; align-items: stretch; }
 .lic-casos { display: flex; flex-direction: column; gap: 8px; }
